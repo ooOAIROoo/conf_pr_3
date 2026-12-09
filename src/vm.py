@@ -1,5 +1,6 @@
 """Модель УВМ: единая память, регистры и цикл выполнения (вариант 3)."""
 
+import alu
 from decoder import decode_word
 from isa import (
     BYTE_ORDER,
@@ -7,6 +8,7 @@ from isa import (
     MEMORY_SIZE,
     OPCODE_LOAD,
     OPCODE_READ,
+    OPCODE_SQRT,
     OPCODE_WRITE,
     REGISTER_COUNT,
 )
@@ -63,6 +65,15 @@ class Machine:
         self.check_address(address)
         self.memory[address] = self.registers[reg_b]
 
+    def op_sqrt(self, instruction):
+        reg_c = instruction["C"]
+        reg_d = instruction["D"]
+        self.check_register(reg_c)
+        self.check_register(reg_d)
+        address = self.registers[reg_c] + instruction["B"]
+        self.check_address(address)
+        self.registers[reg_d] = alu.sqrt(self.memory[address])
+
     def step(self, pc):
         word = self.memory[pc]
         instruction = decode_word(word)
@@ -73,6 +84,8 @@ class Machine:
             self.op_read(instruction)
         elif opcode == OPCODE_WRITE:
             self.op_write(instruction)
+        elif opcode == OPCODE_SQRT:
+            self.op_sqrt(instruction)
         else:
             raise VMError(
                 f"позиция {pc}: команда с кодом {opcode} не реализована"

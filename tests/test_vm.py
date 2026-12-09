@@ -61,6 +61,45 @@ class TestCommands(unittest.TestCase):
         self.assertEqual(m.registers, [0] * 32)
 
 
+class TestSqrt(unittest.TestCase):
+
+    def test_sqrt_basic(self):
+        m = Machine(build(load(0, 100), sqrt(0, 0, 1)))
+        m.memory[100] = 49
+        m.run()
+        self.assertEqual(m.registers[1], 7)
+
+    def test_sqrt_rounds_down(self):
+        m = Machine(build(load(0, 100), sqrt(0, 0, 1)))
+        m.memory[100] = 10
+        m.run()
+        self.assertEqual(m.registers[1], 3)
+
+    def test_sqrt_with_offset(self):
+        m = Machine(build(load(0, 100), sqrt(2, 0, 3)))
+        m.memory[102] = 81
+        m.run()
+        self.assertEqual(m.registers[3], 9)
+
+    def test_sqrt_result_can_be_written(self):
+        m = Machine(
+            build(
+                load(0, 100),
+                sqrt(0, 0, 1),
+                write(1, 200),
+            )
+        )
+        m.memory[100] = 144
+        m.run()
+        self.assertEqual(m.memory[200], 12)
+
+    def test_sqrt_does_not_change_source(self):
+        m = Machine(build(load(0, 100), sqrt(0, 0, 1)))
+        m.memory[100] = 16
+        m.run()
+        self.assertEqual(m.memory[100], 16)
+
+
 class TestUnifiedMemory(unittest.TestCase):
 
     def test_program_loaded_into_memory(self):
@@ -114,6 +153,10 @@ class TestErrors(unittest.TestCase):
     def test_write_address_out_of_memory(self):
         with self.assertRaises(VMError):
             self.run_program(load(1, 5), write(1, 600))
+
+    def test_sqrt_address_out_of_memory(self):
+        with self.assertRaises(VMError):
+            self.run_program(load(0, 511), sqrt(1, 0, 1))
 
     def test_dump_rejects_reversed_range(self):
         m = Machine(b"", memory_size=16)
