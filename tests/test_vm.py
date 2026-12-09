@@ -109,7 +109,7 @@ class TestUnifiedMemory(unittest.TestCase):
         self.assertEqual(m.memory[0], word)
 
     def test_code_and_data_share_memory(self):
-        # write to a data address should not change code cell 0
+        """Writes to data memory must not change the code cell at 0."""
         code = build(load(1, 42), write(1, 50))
         m = Machine(code)
         code_word = m.memory[0]

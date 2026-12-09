@@ -78,7 +78,9 @@ class TestVectorSqrt(unittest.TestCase):
 
     def check_vector(self, program, base, expected):
         with tempfile.TemporaryDirectory() as folder:
-            status, dump = run_pipeline(program, folder, base, base + 4)
+            status, dump = run_pipeline(
+                program, folder, base, base + 4
+            )
             self.assertEqual(status, EXIT_OK)
             rows = read_dump(dump)
             self.assertEqual(rows[0], HEADER)
@@ -107,12 +109,19 @@ class TestVectorSqrt(unittest.TestCase):
             self.assertEqual(values, [0, 0, 1, 3, 10, 15, 22, 0, 0])
 
     def test_each_program_applies_sqrt_five_times(self):
-        for name in ("vector_squares.csv", "vector_mixed.csv", "vector_large.csv"):
+        program_names = (
+            "vector_squares.csv",
+            "vector_mixed.csv",
+            "vector_large.csv",
+        )
+        for name in program_names:
             with self.subTest(name=name):
                 path = os.path.join(EXAMPLES_DIR, name)
                 with open(path, encoding="utf-8") as f:
                     program = assemble_text(f.read().splitlines())
-                count = sum(1 for i in program if i["A"] == OPCODE_SQRT)
+                count = sum(
+                    1 for i in program if i["A"] == OPCODE_SQRT
+                )
                 self.assertEqual(count, 5)
 
 
@@ -120,7 +129,9 @@ class TestFailures(unittest.TestCase):
 
     def test_missing_binary(self):
         with redirect_stderr(io.StringIO()):
-            status = interpret(["no_such.bin", "dump.csv", "--range", "0", "1"])
+            status = interpret(
+                ["no_such.bin", "dump.csv", "--range", "0", "1"]
+            )
         self.assertEqual(status, EXIT_FAILURE)
 
     def test_reversed_range(self):
@@ -130,7 +141,9 @@ class TestFailures(unittest.TestCase):
                 pass
             dump = os.path.join(folder, "dump.csv")
             with redirect_stderr(io.StringIO()):
-                status = interpret([binary, dump, "--range", "5", "1"])
+                status = interpret(
+                    [binary, dump, "--range", "5", "1"]
+                )
         self.assertEqual(status, EXIT_FAILURE)
 
 

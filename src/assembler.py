@@ -10,14 +10,22 @@ EXIT_FAILURE = 1
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        description="Ассемблер учебной виртуальной машины (вариант 3)."
+        description=(
+            "Ассемблер учебной виртуальной машины (вариант 3)."
+        )
     )
-    parser.add_argument("source", help="путь к исходному файлу (CSV)")
-    parser.add_argument("output", help="путь к двоичному файлу-результату")
+    parser.add_argument(
+        "source", help="путь к исходному файлу (CSV)"
+    )
+    parser.add_argument(
+        "output", help="путь к двоичному файлу-результату"
+    )
     parser.add_argument(
         "--test",
         action="store_true",
-        help="режим тестирования: вывести машинный код в байтах",
+        help=(
+            "режим тестирования: вывести машинный код в байтах"
+        ),
     )
     return parser
 

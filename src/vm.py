@@ -1,4 +1,7 @@
-"""Модель УВМ: единая память, регистры и цикл выполнения (вариант 3)."""
+"""Модель УВМ для варианта 3.
+
+Включает единую память, регистры и цикл выполнения.
+"""
 
 import alu
 from decoder import decode_word
@@ -28,7 +31,9 @@ class Machine:
         self.registers = [0] * REGISTER_COUNT
         self.code_limit = len(code) // INSTRUCTION_SIZE
         for index in range(self.code_limit):
-            chunk = code[index * INSTRUCTION_SIZE:(index + 1) * INSTRUCTION_SIZE]
+            start = index * INSTRUCTION_SIZE
+            end = start + INSTRUCTION_SIZE
+            chunk = code[start:end]
             self.memory[index] = int.from_bytes(chunk, BYTE_ORDER)
 
     def check_address(self, address):
