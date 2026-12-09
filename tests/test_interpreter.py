@@ -74,6 +74,48 @@ class TestSqrtDemo(unittest.TestCase):
             self.assertEqual(values, [0, 1, 2, 7, 12, 3, 22])
 
 
+class TestVectorSqrt(unittest.TestCase):
+
+    def check_vector(self, program, base, expected):
+        with tempfile.TemporaryDirectory() as folder:
+            status, dump = run_pipeline(program, folder, base, base + 4)
+            self.assertEqual(status, EXIT_OK)
+            rows = read_dump(dump)
+            self.assertEqual(rows[0], HEADER)
+            values = [int(r[1]) for r in rows[1:]]
+            self.assertEqual(values, list(expected))
+
+    def test_squares(self):
+        path = os.path.join(EXAMPLES_DIR, "vector_squares.csv")
+        self.check_vector(path, 0, [0, 1, 2, 3, 4])
+
+    def test_mixed(self):
+        path = os.path.join(EXAMPLES_DIR, "vector_mixed.csv")
+        self.check_vector(path, 100, [1, 3, 10, 15, 22])
+
+    def test_large(self):
+        path = os.path.join(EXAMPLES_DIR, "vector_large.csv")
+        self.check_vector(path, 200, [16, 18, 20, 22, 22])
+
+    def test_only_vector_changes(self):
+        path = os.path.join(EXAMPLES_DIR, "vector_mixed.csv")
+        with tempfile.TemporaryDirectory() as folder:
+            status, dump = run_pipeline(path, folder, 98, 106)
+            self.assertEqual(status, EXIT_OK)
+            rows = read_dump(dump)
+            values = [int(r[1]) for r in rows[1:]]
+            self.assertEqual(values, [0, 0, 1, 3, 10, 15, 22, 0, 0])
+
+    def test_each_program_applies_sqrt_five_times(self):
+        for name in ("vector_squares.csv", "vector_mixed.csv", "vector_large.csv"):
+            with self.subTest(name=name):
+                path = os.path.join(EXAMPLES_DIR, name)
+                with open(path, encoding="utf-8") as f:
+                    program = assemble_text(f.read().splitlines())
+                count = sum(1 for i in program if i["A"] == OPCODE_SQRT)
+                self.assertEqual(count, 5)
+
+
 class TestFailures(unittest.TestCase):
 
     def test_missing_binary(self):
