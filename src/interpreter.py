@@ -12,10 +12,16 @@ DUMP_HEADER = ("address", "value")
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        description="Интерпретатор учебной виртуальной машины (вариант 3)."
+        description=(
+            "Интерпретатор учебной виртуальной машины (вариант 3)."
+        )
     )
-    parser.add_argument("binary", help="путь к бинарному файлу программы")
-    parser.add_argument("dump", help="путь к CSV-файлу для дампа памяти")
+    parser.add_argument(
+        "binary", help="путь к бинарному файлу программы"
+    )
+    parser.add_argument(
+        "dump", help="путь к CSV-файлу для дампа памяти"
+    )
     parser.add_argument(
         "--range",
         nargs=2,
@@ -45,7 +51,9 @@ def run(args):
     machine = Machine(read_binary(args.binary))
     machine.run()
     write_dump(args.dump, machine.dump(first, last))
-    print(f"Дамп памяти {first}..{last} сохранен в {args.dump}")
+    print(
+        f"Дамп памяти {first}..{last} сохранен в {args.dump}"
+    )
 
 
 def main(argv=None):

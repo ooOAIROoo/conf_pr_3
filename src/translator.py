@@ -39,7 +39,9 @@ def translate_row(row, line_no):
     mnemonic = row[0].strip().lower()
     command = COMMANDS.get(mnemonic)
     if command is None:
-        raise error_at(line_no, f"неизвестная команда '{row[0]}'")
+        raise error_at(
+            line_no, f"неизвестная команда '{row[0]}'"
+        )
     operands = [cell for cell in row[1:] if cell.strip()]
     expected = len(command.fields)
     if len(operands) != expected:

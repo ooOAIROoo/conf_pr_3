@@ -14,7 +14,9 @@ EXPECTED_CODE = bytes(
      0xE2, 0xBC, 0x0E, 0x00,
      0x67, 0x4C, 0xA0, 0x3E]
 )
-SIZE_LINE = f"Размер двоичного файла: {len(EXPECTED_CODE)} байт\n"
+SIZE_LINE = (
+    f"Размер двоичного файла: {len(EXPECTED_CODE)} байт\n"
+)
 BYTES_TEXT = (
     "0xD5, 0x80, 0x0D, 0x00\n"
     "0x34, 0x50, 0xC0, 0x37\n"
