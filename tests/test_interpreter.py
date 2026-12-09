@@ -61,6 +61,19 @@ class TestCopyArray(unittest.TestCase):
                              [10, 20, 30, 40, 50])
 
 
+class TestSqrtDemo(unittest.TestCase):
+
+    def test_sqrt_results_saved_to_memory(self):
+        sqrt_path = os.path.join(EXAMPLES_DIR, "sqrt_demo.csv")
+        with tempfile.TemporaryDirectory() as folder:
+            status, dump = run_pipeline(sqrt_path, folder, 200, 206)
+            self.assertEqual(status, EXIT_OK)
+            rows = read_dump(dump)
+            self.assertEqual(rows[0], HEADER)
+            values = [int(r[1]) for r in rows[1:]]
+            self.assertEqual(values, [0, 1, 2, 7, 12, 3, 22])
+
+
 class TestFailures(unittest.TestCase):
 
     def test_missing_binary(self):
