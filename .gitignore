@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Артефакты сборки и результаты работы программ
+build/
+dist/
+*.bin
+dump.csv
+*.dump.csv
+
+# Архивы
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+
+# Настройки редакторов и IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
